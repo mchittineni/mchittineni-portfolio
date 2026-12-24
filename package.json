@@ -38,6 +38,9 @@
   "overrides": {
     "@tailwindcss/typography": {
       "postcss-selector-parser": "^6.1.5"
+    },
+    "@mapbox/node-pre-gyp": {
+      "tar": "^8.2.0"
     }
   }
 }
