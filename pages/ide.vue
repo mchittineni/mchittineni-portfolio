@@ -24,17 +24,19 @@
       </nav>
 
       <section class="editor">
-        <div class="tabs" role="tablist">
+        <div ref="tablist" class="tabs" role="tablist">
           <button
             v-for="name in tabs"
             :key="name"
             role="tab"
             :aria-selected="name === open.name"
             :class="['tab', { on: name === open.name }]"
+            aria-keyshortcuts="Delete"
             @click="openFile(name)"
+            @keydown.delete="closeFocusedTab(name)"
           >
             {{ name }}
-            <span class="close" role="none" @click.stop="closeTab(name)">×</span>
+            <span class="close" aria-hidden="true" @click.stop="closeTab(name)">×</span>
           </button>
         </div>
 
@@ -65,7 +67,7 @@
               aria-label="Terminal input"
               autocomplete="off"
               spellcheck="false"
-              @keydown.tab.prevent="shell.complete"
+              @keydown.tab.exact.prevent="shell.complete"
               @keydown.up.prevent="shell.previous"
               @keydown.down.prevent="shell.next"
             />
@@ -186,6 +188,14 @@
     if (tabs.value.length === 1) return
     tabs.value = tabs.value.filter(t => t !== name)
     if (open.value.name === name) openFile(tabs.value[tabs.value.length - 1])
+  }
+
+  const tablist = ref(null)
+
+  /** The × is mouse-only; Delete closes the focused tab and keeps focus in the list. */
+  function closeFocusedTab(name) {
+    closeTab(name)
+    nextTick(() => tablist.value?.querySelector('[aria-selected="true"]')?.focus())
   }
 
   // The integrated terminal is the same engine /terminal runs on.

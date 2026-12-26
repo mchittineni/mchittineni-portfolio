@@ -60,6 +60,10 @@
       'Six ways to read the same career: portfolio, control plane, multi-cloud console, agent trace, editor and terminal.',
   })
 
+  useHead({
+    link: [{ rel: 'canonical', href: 'https://mchittineni.github.io/mchittineni-portfolio/' }],
+  })
+
   const { modes, lastVisited } = useMode()
   const router = useRouter()
 
