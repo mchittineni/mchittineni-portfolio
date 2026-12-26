@@ -98,6 +98,7 @@ way back, reachable from the floating switcher on every interface.
 │   ├── ModeSwitcher.vue        # Menu across all six interfaces + theme toggle
 │   └── console/                # ResourceTable, DescribePane, StatusPill, LangBar
 ├── composables/
+│   ├── useDialogFocus.ts       # Focus handling for the modal overlays
 │   ├── useMode.ts              # Interface detection + persistence
 │   ├── useShell.ts             # Shell engine: parser, pipes, history, completion
 │   └── useTheme.ts             # Light / dark / system, persisted per visitor
@@ -175,6 +176,9 @@ every interface.
 | Skill pools, proficiency bars, certifications   | [`content/skills.ts`](content/skills.ts)               |
 | Page `<title>`, description, OG/Twitter tags    | [`nuxt.config.ts`](nuxt.config.ts)                     |
 | Résumé PDF / profile photo                      | replace files in [`public/`](public/) (same filenames) |
+
+Projects are listed most-starred first. When refreshing `content/projects.ts`,
+update each `stars` value and keep the array in that order; a test checks it.
 
 Formatting is enforced with **Prettier** (`.prettierrc`, `.prettierignore`). Run
 `npm run format` before committing; CI runs `npm run format:check`.
