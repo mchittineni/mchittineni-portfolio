@@ -17,7 +17,7 @@
           :key="cat.title"
           class="card card-hover skill-card"
           data-reveal
-          :style="{ transitionDelay: i * 70 + 'ms' }"
+          :style="{ '--reveal-delay': (i % 3) * 70 + 'ms' }"
         >
           <div class="skill-card__icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
@@ -46,7 +46,7 @@
         <article
           class="card card-hover skill-card"
           data-reveal
-          :style="{ transitionDelay: '350ms' }"
+          :style="{ '--reveal-delay': '140ms' }"
         >
           <div class="skill-card__icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
@@ -87,7 +87,7 @@
           rel="noopener noreferrer"
           class="card card-hover cert"
           data-reveal
-          :style="{ transitionDelay: i * 60 + 'ms' }"
+          :style="{ '--reveal-delay': (i % 3) * 60 + 'ms' }"
         >
           <span class="icon-tile cert__tile">
             <img :src="cert.img" :alt="cert.alt" loading="lazy" width="34" height="34" />
@@ -176,6 +176,12 @@
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 0.9rem;
+  }
+  /* Two columns are too narrow for the longest names on the smallest phones. */
+  @media (max-width: 360px) {
+    .skill-card__items {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 
   .tech {

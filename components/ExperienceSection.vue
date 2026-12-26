@@ -16,7 +16,7 @@
           :key="job.role + job.company"
           class="timeline__item"
           data-reveal
-          :style="{ transitionDelay: i * 90 + 'ms' }"
+          :style="{ '--reveal-delay': (i % 3) * 90 + 'ms' }"
         >
           <span class="timeline__dot"></span>
 
@@ -51,7 +51,6 @@
   </section>
 </template>
 
-<
 <script setup>
   import { jobs } from '~/content'
 </script>
@@ -119,6 +118,12 @@
     grid-template-columns: repeat(3, 1fr);
     gap: 0.75rem;
     margin-bottom: 1.75rem;
+  }
+  /* Three columns are too narrow for the values on a phone. */
+  @media (max-width: 560px) {
+    .job__metrics {
+      grid-template-columns: 1fr;
+    }
   }
   .metric {
     text-align: center;

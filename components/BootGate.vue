@@ -1,6 +1,14 @@
 <template>
   <Transition name="boot">
-    <div v-if="open" class="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <div
+      v-if="open"
+      ref="dialog"
+      class="gate"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="gate-title"
+      @keydown.tab="trapTab"
+    >
       <div class="gate-card">
         <p class="eyebrow">Six ways in</p>
         <h2 id="gate-title">Manideep<span class="text-gradient"> Chittineni</span></h2>
@@ -27,6 +35,8 @@
   const { current, modes, hasChosen, markChosen } = useMode()
   const router = useRouter()
   const open = ref(false)
+  const dialog = ref(null)
+  const { trapTab } = useDialogFocus(dialog, open)
 
   function dismiss() {
     markChosen()
