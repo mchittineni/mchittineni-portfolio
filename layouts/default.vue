@@ -363,7 +363,7 @@
     height: 1.2rem;
   }
   .footer__social-link:hover {
-    color: #fff;
+    color: var(--text);
     border-color: var(--accent);
     transform: translateY(-3px);
   }
