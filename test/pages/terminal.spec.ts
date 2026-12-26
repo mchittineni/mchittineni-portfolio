@@ -18,6 +18,18 @@ describe('terminal page', () => {
     expect(wrapper.find('.input-field input').attributes('aria-label')).toBe('Terminal input')
   })
 
+  it('completes on Tab but lets Shift+Tab leave the input', async () => {
+    const wrapper = await mountTerminal()
+    const input = wrapper.find('.input-field input').element
+    const press = (shiftKey: boolean) => {
+      const event = new KeyboardEvent('keydown', { key: 'Tab', shiftKey, cancelable: true })
+      input.dispatchEvent(event)
+      return event.defaultPrevented
+    }
+    expect(press(false)).toBe(true)
+    expect(press(true)).toBe(false)
+  })
+
   it('runs a submitted command and clears the input', async () => {
     const wrapper = await mountTerminal()
     const input = wrapper.find('.input-field input')

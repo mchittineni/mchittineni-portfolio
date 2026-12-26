@@ -148,6 +148,20 @@ describe('ResourceTable', () => {
     expect(wrapper.emitted('select')).toEqual([['alpha']])
   })
 
+  it.each([false, true])(
+    'leaves Enter on a link in a cell alone (selectable: %s)',
+    async selectable => {
+      const wrapper = mount(ResourceTable, {
+        props: { columns, rows, selectable },
+        slots: { name: '<a href="#x">link</a>' },
+      })
+      const event = new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })
+      wrapper.find('tbody a').element.dispatchEvent(event)
+      expect(event.defaultPrevented).toBe(false)
+      expect(wrapper.emitted('select')).toBeUndefined()
+    }
+  )
+
   it('marks the selected row and turns its caret down', () => {
     const wrapper = mount(ResourceTable, {
       props: { columns, rows, selectable: true, selected: 'alpha' },
