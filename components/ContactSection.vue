@@ -36,13 +36,13 @@
         </div>
 
         <!-- Info -->
-        <div class="contact__info" data-reveal style="transition-delay: 90ms">
+        <div class="contact__info" data-reveal style="--reveal-delay: 90ms">
           <div class="card contact__detail" v-for="detail in details" :key="detail.label">
             <component
               :is="detail.href ? 'a' : 'div'"
               :href="detail.href"
-              :target="detail.href ? '_blank' : null"
-              :rel="detail.href ? 'noopener noreferrer' : null"
+              :target="isExternal(detail.href) ? '_blank' : null"
+              :rel="isExternal(detail.href) ? 'noopener noreferrer' : null"
               class="contact__detail-inner"
             >
               <span class="contact__detail-icon">
@@ -89,19 +89,20 @@
 </template>
 
 <script setup>
-  import { contactDetails as details, socials } from '~/content'
+  import { contactDetails as details, profile, socials } from '~/content'
   import { ref } from 'vue'
 
   const form = ref({ name: '', email: '', message: '' })
 
-  const handleSubmit = () => {
-    const mailto = `mailto:manideep.chittineni@hotmail.com?subject=Message from ${encodeURIComponent(
-      form.value.name
-    )}&body=From: ${encodeURIComponent(form.value.email)}%0D%0A%0D%0A${encodeURIComponent(
-      form.value.message
-    )}`
+  // A mailto: link opened in a new tab leaves an empty tab behind.
+  const isExternal = href => /^https?:/.test(href ?? '')
 
-    window.location.href = mailto
+  const handleSubmit = () => {
+    const { name, email, message } = form.value
+    const subject = encodeURIComponent(`Message from ${name}`)
+    const body = encodeURIComponent(`From: ${email}\r\n\r\n${message}`)
+
+    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`
 
     form.value = { name: '', email: '', message: '' }
   }
@@ -110,7 +111,7 @@
 <style scoped>
   .contact__grid {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
     max-width: 64rem;
     margin-inline: auto;
@@ -220,7 +221,7 @@
     height: 1.25rem;
   }
   .contact__social:hover {
-    color: #fff;
+    color: var(--text);
     border-color: var(--accent);
     transform: translateY(-3px);
   }

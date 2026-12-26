@@ -6,8 +6,8 @@
         <p class="eyebrow">Featured Work &amp; Repositories</p>
         <h2 class="section-title">Featured <span class="text-gradient">Projects</span></h2>
         <p class="section-sub">
-          End-to-end cloud platforms, multi-cloud IaC frameworks, autonomous AI agents, and
-          high-performance geospatial web applications.
+          Open-source engineering guides, cloud and platform tooling, and data-driven map
+          applications.
         </p>
       </header>
 
@@ -26,6 +26,7 @@
           v-for="cat in categories"
           :key="cat"
           :class="['filter-btn', { active: activeCategory === cat }]"
+          :aria-pressed="activeCategory === cat"
           @click="activeCategory = cat"
         >
           {{ cat }}
@@ -39,7 +40,7 @@
           :key="project.name"
           class="card card-hover project-card"
           data-reveal
-          :style="{ transitionDelay: i * 80 + 'ms' }"
+          :style="{ '--reveal-delay': (i % 3) * 80 + 'ms' }"
         >
           <div class="project-card__header">
             <div class="project-card__title-group">
@@ -94,7 +95,7 @@
           <p class="project-card__desc">{{ project.description }}</p>
 
           <!-- Language Breakdown Segment Bar -->
-          <div class="lang-bar" aria-label="Language composition">
+          <div class="lang-bar" role="img" :aria-label="languageSummary(project)">
             <span
               v-for="lang in project.languages"
               :key="lang.name"
@@ -129,11 +130,13 @@
   import { ref, computed } from 'vue'
 
   const activeCategory = ref('All')
-  // GitHub language color palette mapping
   const filteredProjects = computed(() => {
     if (activeCategory.value === 'All') return projects
     return projects.filter(p => p.category === activeCategory.value)
   })
+
+  const languageSummary = project =>
+    `Languages: ${project.languages.map(l => `${l.name} ${l.percentage}%`).join(', ')}`
 </script>
 
 <style scoped>
@@ -299,7 +302,7 @@
   }
 
   .project-card__link:hover {
-    color: #fff;
+    color: var(--text);
     border-color: var(--accent);
     transform: translateY(-2px);
     background: var(--surface-2);
@@ -313,7 +316,7 @@
   }
 
   .project-card__link--demo:hover {
-    color: #fff;
+    color: var(--text);
     border-color: var(--accent-2);
     background: rgba(34, 211, 238, 0.22);
   }

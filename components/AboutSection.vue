@@ -54,7 +54,7 @@
               alt="Portrait of Manideep Chittineni"
               width="320"
               height="320"
-              loading="eager"
+              fetchpriority="high"
             />
           </div>
         </div>
@@ -118,7 +118,8 @@
   }
 
   .hero__title {
-    font-size: clamp(2.4rem, 1.4rem + 4.2vw, 4.2rem);
+    /* The name does not wrap, so on phones the size follows the viewport. */
+    font-size: min(9.2vw, clamp(2.4rem, 1.4rem + 4.2vw, 4.2rem));
     font-weight: 800;
     line-height: 1.05;
     letter-spacing: -0.03em;

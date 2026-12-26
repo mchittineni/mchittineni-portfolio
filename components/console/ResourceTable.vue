@@ -15,8 +15,8 @@
           :role="selectable ? 'button' : undefined"
           :aria-expanded="selectable ? selected === row[rowKey] : undefined"
           @click="selectable && emit('select', row[rowKey])"
-          @keydown.enter.prevent="selectable && emit('select', row[rowKey])"
-          @keydown.space.prevent="selectable && emit('select', row[rowKey])"
+          @keydown.enter="onActivate($event, row)"
+          @keydown.space="onActivate($event, row)"
         >
           <td v-for="(col, i) in columns" :key="col.key" :class="{ name: i === 0 }">
             <span v-if="i === 0 && selectable" class="caret" aria-hidden="true">
@@ -31,7 +31,7 @@
 </template>
 
 <script setup>
-  defineProps({
+  const props = defineProps({
     columns: { type: Array, required: true },
     rows: { type: Array, required: true },
     rowKey: { type: String, default: 'name' },
@@ -40,6 +40,13 @@
   })
 
   const emit = defineEmits(['select'])
+
+  /** Only when the row itself has focus: a link in a cell keeps its own Enter. */
+  function onActivate(event, row) {
+    if (!props.selectable || event.target !== event.currentTarget) return
+    event.preventDefault()
+    emit('select', row[props.rowKey])
+  }
 </script>
 
 <style scoped>
