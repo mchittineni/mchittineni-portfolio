@@ -99,7 +99,7 @@ export const repositories = projects.map(p => ({
   description: p.description,
   url: p.githubUrl,
   languages: p.languages,
-  private: /claude-algo-trader|K8-s-MultiCloud-Setup/.test(p.githubUrl),
+  private: p.private ?? false,
 }))
 
 /** Skill groups as node pools. */
