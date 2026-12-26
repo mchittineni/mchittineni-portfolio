@@ -115,6 +115,15 @@ describe('editor page', () => {
     expect(wrapper.find('.code').text()).toContain(profile.name)
   })
 
+  it('closes the focused tab with Delete', async () => {
+    const wrapper = await mountSuspended(IdePage, { attachTo: document.body })
+    await wrapper.findAll('.file')[1].trigger('click')
+    await wrapper.findAll('.tab')[1].trigger('keydown', { key: 'Delete' })
+    await wrapper.vm.$nextTick()
+    expect(wrapper.findAll('.tab')).toHaveLength(1)
+    expect(document.activeElement).toBe(wrapper.find('.tab').element)
+  })
+
   it('refuses to close the last tab, so the editor is never empty', async () => {
     const wrapper = await mountIde()
     await wrapper.find('.tab .close').trigger('click')

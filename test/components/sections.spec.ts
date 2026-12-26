@@ -154,6 +154,20 @@ describe('ProjectsSection', () => {
     )
   })
 
+  it('exposes the chosen filter to assistive technology', async () => {
+    const wrapper = await mountSuspended(ProjectsSection)
+    const pressed = () => wrapper.findAll('.filter-btn').map(b => b.attributes('aria-pressed'))
+    expect(pressed()[0]).toBe('true')
+    await wrapper.findAll('.filter-btn')[1].trigger('click')
+    expect(pressed().slice(0, 2)).toEqual(['false', 'true'])
+  })
+
+  it('describes each language bar for assistive technology', async () => {
+    const bar = (await mountSuspended(ProjectsSection)).find('.lang-bar')
+    expect(bar.attributes('role')).toBe('img')
+    projects[0].languages.forEach(l => expect(bar.attributes('aria-label')).toContain(l.name))
+  })
+
   it('returns to the full grid when All is chosen again', async () => {
     const wrapper = await mountSuspended(ProjectsSection)
     await wrapper.findAll('.filter-btn')[1].trigger('click')
@@ -216,6 +230,14 @@ describe('ContactSection', () => {
     })
   })
 
+  it('opens web links in a new tab but leaves the mail link alone', async () => {
+    const wrapper = await mountSuspended(ContactSection)
+    const target = (href: string) => wrapper.find(`a[href="${href}"]`).attributes('target')
+    contactDetails.forEach(d =>
+      expect(target(d.href)).toBe(d.href.startsWith('mailto:') ? undefined : '_blank')
+    )
+  })
+
   it('requires all three form fields', async () => {
     const wrapper = await mountSuspended(ContactSection)
     ;['#name', '#email', '#message'].forEach(selector => {
@@ -236,6 +258,7 @@ describe('ContactSection', () => {
     expect(assign).toHaveBeenCalledTimes(1)
     const mailto = assign.mock.calls[0][0] as string
     expect(mailto.startsWith('mailto:manideep.chittineni@hotmail.com')).toBe(true)
+    expect(mailto).not.toMatch(/\s/)
     expect(mailto).toContain('Ada%20Lovelace')
     expect(mailto).toContain('ada%40example.com')
     expect(mailto).toContain('Hello%20%26%20welcome')

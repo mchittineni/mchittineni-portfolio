@@ -112,6 +112,11 @@ describe('runCommand — get', () => {
     lines.forEach(line => expect(line).toMatch(/public|private/))
   })
 
+  it('keeps a gap after even the longest repository slug', () => {
+    const lines = runCommand('get', ['repos']).lines!
+    repositories.forEach((r, i) => expect(lines[i].startsWith(`${r.slug}  `)).toBe(true))
+  })
+
   it('falls back to a dash when a repository has no languages', () => {
     // Mirrors the projection's own guard on an empty language array.
     const languages: { name: string }[] = []

@@ -10,7 +10,7 @@ import {
   repositories,
 } from '~/content'
 import { jobs } from '~/content/experience'
-import { projects } from '~/content/projects'
+import { langColors, projectCategories, projects } from '~/content/projects'
 import { certifications, skillCategories } from '~/content/skills'
 import { contactDetails, profile, socials, stats } from '~/content/profile'
 
@@ -182,15 +182,24 @@ describe('repositories', () => {
     })
   })
 
-  it('marks nothing private now that the private repos are gone from the grid', () => {
-    expect(repositories.every(r => r.private === false)).toBe(true)
+  it('treats every listed project as public unless its record says otherwise', () => {
+    repositories.forEach((r, i) => expect(r.private).toBe(projects[i].private ?? false))
+  })
+})
+
+describe('projects', () => {
+  it('lists the most-starred projects first', () => {
+    const stars = projects.map(p => p.stars)
+    expect(stars).toEqual([...stars].sort((a, b) => b - a))
   })
 
-  it('still flags the known private slugs if one ever returns to the grid', () => {
-    const isPrivate = (url: string) => /claude-algo-trader|K8-s-MultiCloud-Setup/.test(url)
-    expect(isPrivate('https://github.com/mchittineni/claude-algo-trader')).toBe(true)
-    expect(isPrivate('https://github.com/mchittineni/K8-s-MultiCloud-Setup')).toBe(true)
-    expect(isPrivate('https://github.com/mchittineni/repo-radar')).toBe(false)
+  it('lists each repository once, under a category the filter offers', () => {
+    expect(new Set(projects.map(p => p.githubUrl)).size).toBe(projects.length)
+    projects.forEach(p => expect(projectCategories).toContain(p.category))
+  })
+
+  it('has a palette colour for every language', () => {
+    projects.forEach(p => p.languages.forEach(l => expect(langColors[l.name]).toBeTruthy()))
   })
 })
 
