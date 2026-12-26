@@ -315,7 +315,7 @@ body {
 }
 .btn-ghost:hover {
   border-color: var(--accent);
-  color: #fff;
+  color: var(--text);
   background: var(--surface-2);
 }
 
@@ -384,14 +384,13 @@ textarea:focus-visible {
    ============================================================ */
 html.js [data-reveal] {
   opacity: 0;
-  transform: translateY(26px);
-  transition:
-    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
+/* An animation, not a transition: a transition here would replace the one on
+   .card-hover and pass the stagger delay on to every hover. The backwards fill
+   leaves nothing behind once it ends, so the hover lift still applies. */
 html.js [data-reveal].reveal-in {
   opacity: 1;
-  transform: none;
+  animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) backwards;
 }
 
 /* Hero entrance (above the fold) */
@@ -441,6 +440,5 @@ html.js [data-reveal].reveal-in {
   }
   html.js [data-reveal] {
     opacity: 1;
-    transform: none;
   }
 }
