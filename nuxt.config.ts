@@ -1,4 +1,7 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+// "/" locally and on AWS/Azure/GCP, "/<repo>/" on GitHub Pages.
+const base = process.env.NUXT_APP_BASE_URL || '/'
+
 export default defineNuxtConfig({
   devtools: { enabled: true },
   nitro: {
@@ -74,8 +77,8 @@ export default defineNuxtConfig({
         },
       ],
       link: [
-        // Relative so it resolves at both root ("/") and a project-page subpath.
-        { rel: 'icon', type: 'image/x-icon', href: 'favicon.ico' },
+        // Absolute: a relative path would resolve to /console/favicon.ico on sub-pages.
+        { rel: 'icon', type: 'image/x-icon', href: `${base}favicon.ico` },
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
         {
