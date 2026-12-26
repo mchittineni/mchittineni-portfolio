@@ -18,6 +18,9 @@ export interface CommandResult {
   open?: string
 }
 
+/** Wide enough for the longest slug, so it never runs into the next column. */
+const SLUG_WIDTH = Math.max(...repositories.map(r => r.slug.length)) + 2
+
 const pad = (value: unknown, width: number) => String(value).padEnd(width)
 
 export const HELP: [string, string][] = [
@@ -82,7 +85,7 @@ export function runCommand(verb: string, args: string[], history: string[] = [])
         return {
           lines: repositories.map(
             r =>
-              pad(r.slug, 26) +
+              pad(r.slug, SLUG_WIDTH) +
               pad(r.private ? 'private' : 'public', 9) +
               pad(r.languages[0]?.name ?? '-', 13) +
               r.category
