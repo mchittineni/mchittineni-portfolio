@@ -33,7 +33,7 @@
             autocapitalize="off"
             spellcheck="false"
             aria-label="Terminal input"
-            @keydown.tab.prevent="complete"
+            @keydown.tab.exact.prevent="complete"
             @keydown.up.prevent="previous"
             @keydown.down.prevent="next"
             @keydown.right="onRight"
@@ -46,7 +46,7 @@
     <noscript>
       <p class="fallback">
         The terminal needs JavaScript. Everything it reports is on the
-        <a href="/">portfolio</a> and in the <a href="/console">console</a>.
+        <a :href="base">portfolio</a> and in the <a :href="`${base}console`">console</a>.
       </p>
     </noscript>
   </div>
@@ -79,6 +79,8 @@
     acceptGhost,
   } = useShell()
 
+  // Plain links inside <noscript> do not get the base path from the router.
+  const base = useRuntimeConfig().app.baseURL
   const buffer = ref(null)
   const entry = ref(null)
   const route = useRoute()

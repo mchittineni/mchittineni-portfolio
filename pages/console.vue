@@ -102,7 +102,9 @@
           <header class="head">
             <h1>Repositories</h1>
             <p>
-              repositories.portfolio · {{ repositories.length }} items · {{ privateCount }} private
+              repositories.portfolio · {{ repositories.length }} items<template v-if="privateCount">
+                · {{ privateCount }} private</template
+              >
             </p>
           </header>
 
@@ -216,15 +218,16 @@
     <!-- Command palette -->
     <div
       v-if="paletteOpen"
+      ref="palette"
       class="palette"
       role="dialog"
       aria-modal="true"
       aria-label="Command palette"
       @click.self="paletteOpen = false"
+      @keydown.tab="trapTab"
     >
       <div class="palette-box">
         <input
-          ref="paletteInput"
           v-model="query"
           class="palette-input"
           placeholder="Jump to a resource…"
@@ -279,7 +282,8 @@
   const selected = ref(null)
   const paletteOpen = ref(false)
   const query = ref('')
-  const paletteInput = ref(null)
+  const palette = ref(null)
+  const { trapTab } = useDialogFocus(palette, paletteOpen)
   const clock = ref('')
 
   const groups = [
@@ -382,10 +386,6 @@
     }
     if (event.key === 'Escape') paletteOpen.value = false
   }
-
-  watch(paletteOpen, open => {
-    if (open) nextTick(() => paletteInput.value?.focus())
-  })
 
   let timer
   onMounted(() => {
